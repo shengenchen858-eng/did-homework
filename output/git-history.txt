@@ -1,0 +1,42 @@
+Git 提交历史快照（git log --graph --oneline --decorate --all）
+生成时间：2026-08-30；main 分支提交总数：17
+工作流：main 主干 + task-a…task-e 五个任务分支，均以 --no-ff 合并，保留完整分支拓扑。
+========================================================================
+
+*   3e776f3 (HEAD -> main) Merge branch 'task-e-iterate': Part E two-round iteration
+|\  
+| * e2a1a4b (task-e-iterate) docs: finalize README with reproduction guide and deliverable map
+| * e3e6f96 docs(iteration): record two-round skill and agent iteration reflection
+|/  
+*   1a90eef Merge branch 'task-d-paper': Part D paper revision
+|\  
+| * a5742b8 (task-d-paper) build(paper): compile main.pdf with xelatex
+| * 61d5f33 docs(paper): revise paper with robustness section, empirical mechanism and verified refs
+|/  
+*   bcd98f5 Merge branch 'task-c-agent': Part C evaluation agent
+|\  
+| * d4f87f1 (task-c-agent) docs(evaluation): add v2 and final evaluation reports with issue tracking
+| * 395110c feat(agent): add read-only DID robustness evaluator and first-round report
+|/  
+*   403b9c7 Merge branch 'task-b-skill': Part B reusable skill
+|\  
+| * 180558c (task-b-skill) feat(skill): compare bare-prompt and skill-driven R2 placebo with design evidence
+| * 2d6c1e8 feat(skill): add reusable robustness-check skill with six modules
+|/  
+*   71684fb Merge branch 'task-a-robustness': Part A robustness package
+|\  
+| * 141a6f2 (task-a-robustness) docs(robustness): add consolidated robustness summary and integrated judgment
+| * 2f67017 feat(robustness): implement R1-R7 conventional and T1-T4 topic-specific checks
+| * b071235 feat(robustness): add estimand memo and structured prompts for R1-R7 and T1-T4
+|/  
+* 9ab5288 chore: scaffold synthetic DID demo baseline (data, baseline estimator, stata fallback)
+
+========================================================================
+git branch -vv
+========================================================================
+* main              3e776f3 Merge branch 'task-e-iterate': Part E two-round iteration
+  task-a-robustness 141a6f2 docs(robustness): add consolidated robustness summary and integrated judgment
+  task-b-skill      180558c feat(skill): compare bare-prompt and skill-driven R2 placebo with design evidence
+  task-c-agent      d4f87f1 docs(evaluation): add v2 and final evaluation reports with issue tracking
+  task-d-paper      a5742b8 build(paper): compile main.pdf with xelatex
+  task-e-iterate    e2a1a4b docs: finalize README with reproduction guide and deliverable map

@@ -2,7 +2,7 @@
 
 **项目：** 数字化转型与企业 TFP——DID 稳健性一站式工作流
 **使用者：** 陈圣恩（825200516，25 产业经济学）
-**规则：** 原始数据与 `paper/` 对 AI 只读（见 `.claude/settings.json`）；AI 产出脚本、提纲与修改建议，由我审阅后决定接受、修改或拒绝，并逐条记录。占位符 `{{xx}}` 为对应 Git 提交短哈希，在历史构建后回填。
+**规则：** 原始数据与 `paper/` 对 AI 只读（见 `.claude/settings.json`）；AI 产出脚本、提纲与修改建议，由我审阅后决定接受、修改或拒绝，并逐条记录。文中提交短哈希在 Git 历史构建后回填，对应关系见 output/git-history.txt。
 
 ---
 
@@ -22,78 +22,78 @@
 - **AI 提出了什么：** 根据数据字典和基准脚本起草 estimand（ATT、双向固定效应、企业聚类、假设-威胁-检验对照表）。
 - **我如何核对：** 逐行对照 `generate_synthetic_did.py` 的 DGP 与 `analyze_did.py` 的实际公式；确认处理时点 2020、处理组 151 家、对照组 209 家。
 - **处理决定：** 修改后接受——补写"合成数据不得外推"和"机制不显著只能写证据不足"两条预先边界。
-- **证据位置：** `output/estimand.md`，提交 {{A1}}。
+- **证据位置：** `output/estimand.md`，提交 b071235。
 
 ### A-R1 平行趋势
 - **AI 提出了什么：** 事件研究设定（−1 期为基准）+ 处理前系数 Wald 联合检验，并要求 Stata 交叉验证。
 - **我如何核对：** 重跑脚本，核对 Python F(3,359)=0.494/p=0.687 与 Stata F=0.493/p=0.688 一致；确认图形只作辅助。
 - **处理决定：** 接受。
-- **证据位置：** `output/r1_parallel_trends.csv`、`r1_stata_joint_test.csv`，提交 {{A2}}。
+- **证据位置：** `output/r1_parallel_trends.csv`、`r1_stata_joint_test.csv`，提交 2f67017。
 
 ### A-R2 安慰剂
 - **AI 提出了什么：** 500 次随机抽 151 家伪处理企业、固定种子 20260826、保留失败重复。
 - **我如何核对：** 检查每轮伪处理企业数恒为 151、无放回抽样；0/500 超越真实 β，0 次失败。
 - **处理决定：** 接受；要求结论不得写成"证明因果"。
-- **证据位置：** `output/r2_placebo_summary.csv`，提交 {{A2}}。
+- **证据位置：** `output/r2_placebo_summary.csv`，提交 2f67017。
 
 ### A-R3 替代结果
 - **AI 提出了什么：** 用 log(labor_productivity) 作替代结果，先体检再决定取对数。
 - **我如何核对：** 确认 labor_productivity 最小值 2.256>0、无缺失，取对数合理；系数 0.1205 同向。
 - **处理决定：** 接受，并要求写明"不同结果变量不比较量级"。
-- **证据位置：** `output/r3_alternative_outcome.csv`，提交 {{A2}}。
+- **证据位置：** `output/r3_alternative_outcome.csv`，提交 2f67017。
 
 ### A-R4 控制变量集
 - **AI 提出了什么：** 预固定 M1/M2/M3 三模型，扩展规模变量只用政策前信息。
 - **我如何核对：** 确认三模型同样本 3240；export_share/soe 被企业 FE 吸收已显式记录；系数最大变动 0.081%。
 - **处理决定：** 接受。
-- **证据位置：** `output/r4_control_sets.csv`，提交 {{A2}}。
+- **证据位置：** `output/r4_control_sets.csv`，提交 2f67017。
 
 ### A-R5 聚类层级
 - **AI 提出了什么：** 企业/行业/省份/双向聚类四模型，点估计不变只换推断层。
 - **我如何核对：** 四个点估计完全一致；行业仅 4 簇、省份仅 3 簇，确认 AI 已加少簇警示，正式推断只采用企业与双向聚类。
 - **处理决定：** 修改后接受——要求论文中明确少簇结果只作参考。
-- **证据位置：** `output/r5_cluster_levels.csv`，提交 {{A2}}。
+- **证据位置：** `output/r5_cluster_levels.csv`，提交 2f67017。
 
 ### A-R6 缩尾
 - **AI 提出了什么：** 对 log_tfp 做 1%/99% 双侧缩尾，报告压缩计数。
 - **我如何核对：** 核对上下端各压缩 33 个观测、样本量仍为 3240（缩尾非删样本）；系数 −3.25% 方向不变。
 - **处理决定：** 接受。
-- **证据位置：** `output/r6_winsorization(_details).csv`，提交 {{A2}}。
+- **证据位置：** `output/r6_winsorization(_details).csv`，提交 2f67017。
 
 ### A-R7 样本敏感性
 - **AI 提出了什么：** 剔电子行业、剔政策前规模极端、2018–2022 短窗三个预设样本。
 - **我如何核对：** 短窗系数降 32.6%，要求 AI 结合事件研究动态路径解释（处理后系数 0.057→0.197 逐年放大），而非简单判为不稳健。
 - **处理决定：** 修改后接受——短窗解释改为"动态效应被窗口截断"。
-- **证据位置：** `output/r7_sample_adjustments.csv`、`r7_sample_details.csv`，提交 {{A2}}。
+- **证据位置：** `output/r7_sample_adjustments.csv`、`r7_sample_details.csv`，提交 2f67017。
 
 ### A-T1 连续强度
 - **AI 提出了什么：** 用政策前管理能力构造连续强度变量并验证恒零/非负/连续变异。
 - **我如何核对：** 核对政策前与对照组 digital_intensity 恒为 0、M0/M1 同样本；连续强度系数 0.1078 同向。
 - **处理决定：** 接受。
-- **证据位置：** `output/t1_digital_intensity(_details).csv`，提交 {{A2}}。
+- **证据位置：** `output/t1_digital_intensity(_details).csv`，提交 2f67017。
 
 ### A-T2 异质性
 - **AI 提出了什么：** 三维度分组 + 正式交互项检验组间差异。
 - **我如何核对：** 三个交互项 p=0.714/0.788/0.590 均不显著，确认 AI 没有用"显著 vs 不显著"叙述组间差异；国有子样本内 soe 为常数被显式剔除。
 - **处理决定：** 接受。
-- **证据位置：** `output/t2_heterogeneity(_details).csv`，提交 {{A2}}。
+- **证据位置：** `output/t2_heterogeneity(_details).csv`，提交 2f67017。
 
 ### A-T3 管理互补机制
 - **AI 提出了什么：** digital × 政策前管理能力交互项（纯 Python，不用 Matlab）。
 - **我如何核对：** 交互项 p=0.532 不显著；拒绝任何"机制成立"的措辞，要求写为"未发现统计上可识别的互补证据"；确认 scripts 下无 .m 文件。
 - **处理决定：** 修改后接受（收紧结论措辞）。
-- **证据位置：** `output/t3_managerial_complementarity(_details).csv`，提交 {{A2}}。
+- **证据位置：** `output/t3_managerial_complementarity(_details).csv`，提交 2f67017。
 
 ### A-T4 竞争解释
 - **AI 提出了什么：** 行业×年份 FE（36 组）替换年份 FE，省份×年份记录为未实施。
 - **我如何核对：** M1 系数 0.12061 仅变动 0.26%；确认保留企业 FE、未与年份 FE 共线；省份仅 3 个，"未实施并说明原因"属实。
 - **处理决定：** 接受。
-- **证据位置：** `output/t4_competing_explanation(_details).csv`，提交 {{A2}}。
+- **证据位置：** `output/t4_competing_explanation(_details).csv`，提交 2f67017。
 
 ### A-Summary 汇总表
 - **AI 提出了什么：** 11 项一表汇总 + 综合判断 + 文件索引。
 - **处理决定：** 修改后接受——补"需如实保留的弱点"一节（短窗、T3、T2）。
-- **证据位置：** `output/robustness_summary.md`，提交 {{A3}}。
+- **证据位置：** `output/robustness_summary.md`，提交 141a6f2。
 
 ---
 
@@ -103,14 +103,14 @@
 - **AI 提出了什么：** 六模块 Skill（触发、背景、步骤、清单、边界、验证）与迁移说明。
 - **我如何核对：** 全文检索确认无项目变量名/年份/路径硬编码；处理变量识别规则覆盖"时不变二元变量误判"。
 - **处理决定：** 修改后接受——把"双重验证（文字依据+时间切换结构）"写入模块二。
-- **证据位置：** `.claude/skills/robustness-check/SKILL.md`，提交 {{B1}}。
+- **证据位置：** `.claude/skills/robustness-check/SKILL.md`，提交 2d6c1e8。
 
 ### B-02 同一任务（R2）两种完成方式对照
 - **AI 提出了什么：** 裸 Prompt 版（`robustness_r2.py`）与 Skill 版（`robustness_r2_skill.py`）各跑一次 500 次安慰剂。
 - **我如何核对：** 两版分布统计量逐位一致（均值 0.0002107、区间 [−0.014243, 0.015614]、0 失败）；差异只在制度化程度：Skill 版多输出 design 识别证据、吸收变量、同样本核对、独立重读基准系数（true_beta_match=True）。
 - **第一轮发现：** Skill v1 的 validation 只写"变量从公式解析"，没有记录 digital 与 soe 的甄别过程。
 - **处理决定：** 修改后接受——Skill 增补"读 README/研究文档 + 排除时不变二元变量"，产出 v2；v1 文件保留作迭代证据。
-- **证据位置：** `output/r2_skill_placebo_summary_v1.csv` → `..._v2.csv`，提交 {{B2}}。
+- **证据位置：** `output/r2_skill_placebo_summary_v1.csv` → `..._v2.csv`，提交 180558c。
 
 ---
 
@@ -120,13 +120,13 @@
 - **AI 提出了什么：** 只读评估 Agent，S1–S6 流程、七维度评分、问题分级、权限边界。
 - **我如何核对：** 确认 Agent 无写权限、不覆盖结果、不 push；评分要求附文件路径与证据。
 - **处理决定：** 修改后接受——补"合成数据因果夸大直接列为最高级问题"。
-- **证据位置：** `.claude/agents/eval-did-robustness.md`，提交 {{C1}}。
+- **证据位置：** `.claude/agents/eval-did-robustness.md`，提交 395110c。
 
 ### C-02 两轮评估
 - **AI 提出了什么：** v1 报告给出 82 分与 4 个问题；修复后 v2/最终版 94 分并逐条对照。
 - **我如何核对：** 抽查基准系数、R1 联合检验、R2 分布、T 系列数字与 CSV 一致；确认 v1 问题全部有修复证据。
 - **处理决定：** 接受，但保留 3 项局限（短窗解释、省份×年份未实施、合成数据不可外推）写入最终报告。
-- **证据位置：** `output/eval_robustness_report_v1.md` → `_v2.md` → `eval_robustness_report.md`，提交 {{C1}}、{{C2}}。
+- **证据位置：** `output/eval_robustness_report_v1.md` → `_v2.md` → `eval_robustness_report.md`，提交 395110c、d4f87f1。
 
 ---
 
@@ -136,7 +136,7 @@
 - **AI 提出了什么：** 稳健性小节提纲与数字初稿。
 - **我如何核对/处理：** 按 settings.json 规则，AI 不直接改 main.tex；我逐段核对数字后亲手录入；删除课堂 Matlab 理论模型段落，改为基于 T3 的实证机制讨论；参考文献只使用 references.bib 中经 Crossref 核查的 7 条。
 - **处理决定：** 修改后接受。
-- **证据位置：** `paper/main.tex`，提交 {{D1}}；编译提交 {{D2}}。
+- **证据位置：** `paper/main.tex`，提交 61d5f33；编译提交 a5742b8。
 
 ---
 
@@ -145,16 +145,16 @@
 ### E-01 第一轮（Skill 迭代）
 - **问题：** Skill v1 对 R2 的处理变量识别证据不足。
 - **动作：** Skill 增补双重验证规则；r2_skill 增加 README/研究文档读取与 soe 排除，产出 v2。
-- **证据：** v1/v2 两份 summary 的 validation 字段对比，提交 {{E2}}。
+- **证据：** v1/v2 两份 summary 的 validation 字段对比，提交 e2a1a4b。
 
 ### E-02 第二轮（Agent 迭代）
 - **问题：** Agent v1 评估发现基准估计器不统一（smf.ols 虚拟变量 + 奇异矩阵警告 vs 其余脚本 PanelOLS）。
 - **动作：** 重写 `analyze_did.py` 统一为 PanelOLS(drop_absorbed)，补 BASELINE_FORMULA；全流程重跑，数字交叉核对；Agent 去掉项目硬编码、升级为通用 S1–S6。
-- **证据：** `scripts/analyze_did.py`、`output/python_did_results.csv`、v1→v2 评估对照，提交 {{E1}}、{{E2}}。
+- **证据：** `scripts/analyze_did.py`、`output/python_did_results.csv`、v1→v2 评估对照，提交 e3e6f96、e2a1a4b。
 
 ---
 
 ## Part F：Git 过程中的 diff 审阅
 
 - 每次合并前执行 `git diff main...task-x` 自审，重点查：是否误改 data/raw、是否把 .venv 纳入版本、结果数字是否与 CSV 一致；
-- {{MA}}、{{MB}}、{{MC}}、{{MD}}、{{ME}} 为五个任务分支的 `--no-ff` 合并提交，图谱快照见 `output/git-history.txt`（提交 {{FIN}}）。
+- 71684fb、403b9c7、bcd98f5、1a90eef、3e776f3 为五个任务分支的 `--no-ff` 合并提交，图谱快照见 `output/git-history.txt`（提交 (见末条提交)）。
