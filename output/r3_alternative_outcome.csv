@@ -1,0 +1,18 @@
+item,value
+labor_productivity_count,3240
+labor_productivity_min,2.256090640802489
+labor_productivity_max,17.080656180856426
+labor_productivity_mean,6.418217439998954
+labor_productivity_median,6.163791606910131
+labor_productivity_std,1.9921765807782315
+labor_productivity_n_le_0,0
+outcome_used,log(labor_productivity)
+baseline_beta,0.1209302201983091
+r3_estimate,0.12053394343428608
+r3_std_error,0.005254579074812212
+r3_t_value,22.938839004643533
+r3_p_value,0.0
+r3_n_obs,3240
+absorbed_by_firm,"export_share,soe"
+direction_same_as_baseline,True
+note_on_sig_comparison,Note: magnitude not directly comparable across outcomes; compare sign and p-value evidence.

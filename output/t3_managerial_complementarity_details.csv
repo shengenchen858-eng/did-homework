@@ -1,0 +1,14 @@
+item,value
+mc_source_period,2016-2019 only
+mc_pre_mean_missing_count,0
+mc_pre_complete_for_all_estimation_firms,True
+construction,digital_x_mc = digital * mc_pre_mean
+m0_m1_same_sample,True
+observations,3240
+firms,360
+digital_x_mc_coefficient,0.0025279726484818965
+digital_x_mc_clustered_se,0.0040397478676570606
+digital_x_mc_p,0.5315124009424461
+managerial_capability_level_term,not included; time-invariant level is absorbed by firm FE
+estimator,"PanelOLS(entity_effects=True, time_effects=True, drop_absorbed=True)"
+clustered_se,firm_id

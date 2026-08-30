@@ -1,0 +1,3 @@
+model,observations,firms,absorbed_by_firm,digital_coefficient,digital_clustered_se,digital_t,digital_p,digital_x_mc_coefficient,digital_x_mc_clustered_se,digital_x_mc_t,digital_x_mc_p
+M0_baseline,3240,360,"export_share,soe",0.12091953763494422,0.004717523139071207,25.63199672164216,0.0,,,,
+M1_complementarity,3240,360,"export_share,soe",0.11947756423886162,0.0052670933205725134,22.683775845056577,0.0,0.0025279726484818965,0.0040397478676570606,0.6257748580601514,0.5315124009424461

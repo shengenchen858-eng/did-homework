@@ -1,0 +1,3 @@
+model,estimate,std_error,t_value,p_value,p_value_report,n_obs,absorbed_by_firm,abs_change_vs_M1,pct_change_vs_M1
+M1_baseline,0.120919537635,0.004717523139,25.631996721642,0.0,p<0.001,3240,"export_share,soe",0.0,0.0
+M2_winsorized_log_tfp,0.116986987832,0.005227491645,22.379182172441,0.0,p<0.001,3240,"export_share,soe",0.003932549802,3.252203803784

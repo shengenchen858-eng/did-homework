@@ -1,0 +1,2 @@
+variable,p1_cutoff,p99_cutoff,lower_clipped_count,upper_clipped_count,n_estimation_sample,winsorization_rule
+log_tfp,1.079695730678701,2.519094957384186,33,33,3240,1%-99%

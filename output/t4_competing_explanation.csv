@@ -1,0 +1,3 @@
+model,coefficient,clustered_se,p,observations,firms,absorbed_by_firm,dropped_constant_controls
+M0_baseline,0.12091953763494422,0.004717523139071207,0.0,3240,360,"export_share,soe",
+M1_industry_year_fe,0.12060934188785741,0.004701969667420221,0.0,3240,360,"export_share,soe",

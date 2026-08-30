@@ -1,0 +1,13 @@
+item,value
+industry_year_fe_success,True
+industry_year_fe_group_count,36
+m1_uses_year_fe,False
+firm_fe_retained,True
+m0_m1_same_sample,True
+baseline_observations,3240
+baseline_firms,360
+m0_dropped_constant_controls,
+m1_dropped_constant_controls,
+estimator,"PanelOLS(entity_effects=True, time_effects=False for M1, drop_absorbed=True)"
+clustered_se,firm_id
+province_year_fe,not implemented
