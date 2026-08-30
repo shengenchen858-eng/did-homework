@@ -7,7 +7,7 @@ labor_productivity_median,6.163791606910131
 labor_productivity_std,1.9921765807782315
 labor_productivity_n_le_0,0
 outcome_used,log(labor_productivity)
-baseline_beta,0.1209302201983091
+baseline_beta,0.1209195376349442
 r3_estimate,0.12053394343428608
 r3_std_error,0.005254579074812212
 r3_t_value,22.938839004643533

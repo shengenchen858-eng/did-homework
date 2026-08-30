@@ -1,9 +1,10 @@
 Git 提交历史快照（git log --graph --oneline --decorate --all）
-生成时间：2026-08-30；main 分支提交总数：17
+生成时间：2026-08-30；main 分支提交总数：18
 工作流：main 主干 + task-a…task-e 五个任务分支，均以 --no-ff 合并，保留完整分支拓扑。
 ========================================================================
 
-*   3e776f3 (HEAD -> main) Merge branch 'task-e-iterate': Part E two-round iteration
+* 80eac79 (HEAD -> main) docs: backfill commit references and add git history snapshot
+*   3e776f3 Merge branch 'task-e-iterate': Part E two-round iteration
 |\  
 | * e2a1a4b (task-e-iterate) docs: finalize README with reproduction guide and deliverable map
 | * e3e6f96 docs(iteration): record two-round skill and agent iteration reflection
@@ -34,7 +35,7 @@ Git 提交历史快照（git log --graph --oneline --decorate --all）
 ========================================================================
 git branch -vv
 ========================================================================
-* main              3e776f3 Merge branch 'task-e-iterate': Part E two-round iteration
+* main              80eac79 docs: backfill commit references and add git history snapshot
   task-a-robustness 141a6f2 docs(robustness): add consolidated robustness summary and integrated judgment
   task-b-skill      180558c feat(skill): compare bare-prompt and skill-driven R2 placebo with design evidence
   task-c-agent      d4f87f1 docs(evaluation): add v2 and final evaluation reports with issue tracking

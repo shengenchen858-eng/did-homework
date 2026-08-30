@@ -1,0 +1,287 @@
+\documentclass[11pt]{ctexart}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{longtable,array}
+\usepackage{xcolor}
+\setCJKmainfont{SimSun}
+\setCJKsansfont{SimHei}
+\renewcommand{\familydefault}{\rmdefault}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\definecolor{codebg}{gray}{0.96}
+\newcommand{\codecell}{\ttfamily\small}
+\begin{document}
+
+\begin{center}{\CJKfamily{zhhei}\Large\bfseries AI 时代经济学研究工具与方法 — 纸质提交材料}\end{center}
+\vspace{2pt}{\color{gray}\hrulefill}\vspace{2pt}
+\vspace{4pt}{\CJKfamily{zhhei}\large\bfseries 封面信息}\par
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.26\linewidth}>{\raggedright\arraybackslash}p{0.70\linewidth}}\hline
+\bfseries 项目 & \bfseries 内容\tabularnewline\hline
+\textbf{姓名} & 陈圣恩\tabularnewline\hline
+\textbf{学号} & 825200516\tabularnewline\hline
+\textbf{班级} & 25 产业经济学\tabularnewline\hline
+\textbf{GitHub 仓库链接} & https://github.com/shengenchen858-eng/did-homework\tabularnewline\hline
+\textbf{一句话说明你用 AI 做了什么} & 我用 AI 完成了 11 项 DID 稳健性检验（R1–R7、T1–T4），把重复流程沉淀成一个零硬编码、可迁移的稳健性检验 Skill，又搭建了一个只读、按 S1–S6 流程打分的评估 Agent，并经过两轮迭代：第一轮让 Skill 学会自证"处理变量识别"，第二轮让 Agent 从项目专用检查单升级为换数据也能用的通用评估流程。\tabularnewline\hline
+\textbf{提交日期} & 2026-08-31\tabularnewline\hline
+\end{longtable}
+{\CJKfamily{zhhei}\normalsize\bfseries Git 历史截图}\par
+\begingroup\setlength{\parskip}{0pt}\codecell\fboxsep=4pt\colorbox{codebg}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+*~80eac79~(HEAD~->~main)~docs:~backfill~commit~references~and~add~git~histor\newline
+y~snapshot\newline
+*~~~3e776f3~Merge~branch~'task-e-iterate':~Part~E~two-round~iteration\newline
+|\textbackslash{}\newline
+|~*~e2a1a4b~(task-e-iterate)~docs:~finalize~README~with~reproduction~guide~a\newline
+nd~deliverable~map\newline
+|~*~e3e6f96~docs(iteration):~record~two-round~skill~and~agent~iteration~refl\newline
+ection\newline
+|/\newline
+*~~~1a90eef~Merge~branch~'task-d-paper':~Part~D~paper~revision\newline
+|\textbackslash{}\newline
+|~*~a5742b8~(task-d-paper)~build(paper):~compile~main.pdf~with~xelatex\newline
+|~*~61d5f33~docs(paper):~revise~paper~with~robustness~section,~empirical~mec\newline
+hanism~and~verified~refs\newline
+|/\newline
+*~~~bcd98f5~Merge~branch~'task-c-agent':~Part~C~evaluation~agent\newline
+|\textbackslash{}\newline
+|~*~d4f87f1~(task-c-agent)~docs(evaluation):~add~v2~and~final~evaluation~rep\newline
+orts~with~issue~tracking\newline
+|~*~395110c~feat(agent):~add~read-only~DID~robustness~evaluator~and~first-ro\newline
+und~report\newline
+|/\newline
+*~~~403b9c7~Merge~branch~'task-b-skill':~Part~B~reusable~skill\newline
+|\textbackslash{}\newline
+|~*~180558c~(task-b-skill)~feat(skill):~compare~bare-prompt~and~skill-driven\newline
+~R2~placebo~with~design~evidence\newline
+|~*~2d6c1e8~feat(skill):~add~reusable~robustness-check~skill~with~six~module\newline
+s\newline
+|/\newline
+*~~~71684fb~Merge~branch~'task-a-robustness':~Part~A~robustness~package\newline
+|\textbackslash{}\newline
+|~*~141a6f2~(task-a-robustness)~docs(robustness):~add~consolidated~robustnes\newline
+s~summary~and~integrated~judgment\newline
+|~*~2f67017~feat(robustness):~implement~R1-R7~conventional~and~T1-T4~topic-s\newline
+pecific~checks\newline
+|~*~b071235~feat(robustness):~add~estimand~memo~and~structured~prompts~for~R\newline
+1-R7~and~T1-T4\newline
+|/\newline
+*~9ab5288~chore:~scaffold~synthetic~DID~demo~baseline~(data,~baseline~estima\newline
+tor,~stata~fallback)\newline
+\end{minipage}}\endgroup
+\vspace{2pt}{\color{gray}\hrulefill}\vspace{2pt}
+\vspace{4pt}{\CJKfamily{zhhei}\large\bfseries 一、识别目标}\par
+\setlength{\leftskip}{12pt}\fcolorbox{gray}{gray!8}{%
+\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\small 用 AI 之前，先想清楚要估计什么。这是"先想后问"的习惯，不是研究设计作业。}}\setlength{\leftskip}{0pt}\par
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.26\linewidth}>{\raggedright\arraybackslash}p{0.70\linewidth}}\hline
+\bfseries 项目 & \bfseries 我的回答\tabularnewline\hline
+处理组 / 对照组 & 2020 年实施数字化转型的 151 家企业为处理组，始终未转型的 209 家企业为对照组，共 360 家\tabularnewline\hline
+处理时间 & 2020 年一次性、同时发生；面板为 2016–2024 年\tabularnewline\hline
+目标估计量 & ATT：处理组企业"实施转型"相对"不实施转型"反事实情景的 log\_tfp 平均差异，即双向固定效应模型中 digital 的系数 $\beta$\tabularnewline\hline
+关键识别假设 & 平行趋势、无预期效应、SUTVA（无溢出）、处理定义不使用处理后信息、推断对聚类/样本/控制集选择不敏感\tabularnewline\hline
+主要威胁 & 处理前趋势差异、行业共同冲击、少簇聚类导致 SE 失真、用处理后变量分组、短窗口截断动态效应、把"不显著的机制"写成"机制成立"\tabularnewline\hline
+\end{longtable}
+\vspace{2pt}{\color{gray}\hrulefill}\vspace{2pt}
+\vspace{4pt}{\CJKfamily{zhhei}\large\bfseries 二、我设计的 Prompt}\par
+\setlength{\leftskip}{12pt}\fcolorbox{gray}{gray!8}{%
+\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\small 从 11 张 Prompt 中选出最有代表性的 2 张完整贴在这里。}}\setlength{\leftskip}{0pt}\par
+{\CJKfamily{zhhei}\normalsize\bfseries Prompt 示例 A：（编号 R2，检验名称：安慰剂检验——处理时间与处理对象双重随机）}\par
+\begingroup\setlength{\parskip}{0pt}\codecell\fboxsep=4pt\colorbox{codebg}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+\#\#~1.~角色\newline
+你是负责推断稳健性的计量研究助手，需要用可复现的随机化模拟回答一个问题：\newline
+如果处理是随机"撒"在面板上的，基准模型还会不会反复出现同样大小的系数。\newline
+\newline
+\#\#~2.~任务\newline
+1.~保持基准模型设定不变（双向固定效应、企业聚类、同一控制变量集、同一估计样\newline
+本~N=3240）；\newline
+2.~在~360~家企业中随机抽取与真实处理组数量相同（151~家）的伪处理企业，\newline
+~~~并把伪处理开始时间同样设为~2020~年，构造伪~placebo\_digital；\newline
+3.~重复~500~次，随机种子固定为~20260826；每次重复都拟合同一个双向固定效应\newline
+~~~模型并保存伪系数；\newline
+4.~报告伪系数分布的均值、中位数、标准差、2.5\%/97.5\%~分位数，以及伪系数\newline
+~~~绝对值达到或超过真实~ATT（0.12092）的经验比例；\newline
+5.~绘制伪系数分布直方图，标注真实~ATT~的位置；\newline
+6.~记录失败重复（无法收敛、共线、缺变异）的次数与原因，不得丢弃失败重复\newline
+~~~后只汇报成功部分。\newline
+\newline
+\#\#~3.~输入\newline
+面板数据与变量字典；基准系数来自~output/python\_did\_results.csv；\newline
+真实处理组企业数~151、对照组~209、处理年份~2020；估计器为~linearmodels.Panel\newline
+OLS\newline
+（entity\_effects=True,~time\_effects=True,~drop\_absorbed=True），企业聚类。\newline
+\newline
+\#\#~4.~输出与约束\newline
+脚本~scripts/robustness\_r2.py；输出~r2\_placebo\_results.csv（逐次）、\newline
+r2\_placebo\_summary.csv（汇总）、r2\_placebo\_distribution.png；\newline
+汇总表必须写明真实~$\beta$、重复次数、种子、分布统计量、经验超越比例、有效/失败次\newline
+数；\newline
+抽样必须无放回，每轮伪处理企业数恒等于~151；\newline
+不得为了让真实估计显得更显著而事后改种子、改次数或改抽样规则；\newline
+结论只能说"随机处理无法复制该量级的相关性"，不能表述为"证明了因果关系"。\newline
+\end{minipage}}\endgroup
+\textbf{我为什么觉得这张写得好}：它把"随机什么、随机几次、种子多少、失败怎么办、话能说到哪一步"全部预先锁死，AI 没有事后调参的空间。\par
+\vspace{2pt}{\color{gray}\hrulefill}\vspace{2pt}
+{\CJKfamily{zhhei}\normalsize\bfseries Prompt 示例 B：（编号 T3，检验名称：管理能力互补机制——交互项，禁止 Matlab）}\par
+\begingroup\setlength{\parskip}{0pt}\codecell\fboxsep=4pt\colorbox{codebg}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+\#\#~1.~角色\newline
+你是机制检验助手。机制检验的目标是寻找"数字化通过什么条件发挥作用"的统计\newline
+证据；在本作业中，机制检验只能用~Python~回归交互项完成，禁止任何~Matlab\newline
+代码或结构模型。\newline
+\newline
+\#\#~2.~任务\newline
+1.~用政策前（2016–2019）管理能力~managerial\_capability~的企业均值\newline
+~~~mc\_pre\_mean~衡量管理能力，禁止使用处理后年份；\newline
+2.~构造交互项~digital\_x\_mc~=~digital~$\times$~mc\_pre\_mean，估计互补模型：\newline
+~~~log\_tfp~=~$\beta$1·digital~+~$\beta$2·digital\_x\_mc~+~控制变量~+~企业FE~+~年份FE~+~$\varepsilon$。\newline
+~~~管理能力的水平项在企业内不随时间变化，会被企业固定效应吸收，不放入回归\newline
+~~~（并在结果中说明）；\newline
+3.~M0（基准）与~M1（互补模型）必须使用同一估计样本（3240）；\newline
+4.~报告~digital~与交互项各自的系数、企业聚类~SE、t、p，并给出机制判断。\newline
+\newline
+\#\#~3.~输入\newline
+面板数据；managerial\_capability、digital；政策前窗口~2016–2019；\newline
+基准模型结果（$\beta$=0.120920）；估计器与基准一致（PanelOLS~双向固定效应、企业聚\newline
+类）。\newline
+\newline
+\#\#~4.~输出与约束\newline
+脚本~scripts/robustness\_t3.py（纯~Python）；结果~t3\_managerial\_complementari\newline
+ty.csv\newline
+与~details.csv；details~必须记录政策前窗口、缺失数、构造方式、水平项吸收原因\newline
+、\newline
+M0/M1~同样本；红线：不得出现、调用或引用任何~Matlab~代码/结构模型；\newline
+若交互项不显著（p$\geq$0.10），结论只能写"未发现统计上可识别的互补证据/机制证据\newline
+不确定"，禁止改写成"管理能力强化了数字化效应"；机制不显著不等于基准效应不存\newline
+在。\newline
+\end{minipage}}\endgroup
+\textbf{我为什么觉得这张写得好}：它同时堵住了三个口子——处理后信息泄漏、Matlab 红线、以及把不显著机制"写显著"的冲动，还预先想好了水平项被固定效应吸收的细节。\par
+\vspace{2pt}{\color{gray}\hrulefill}\vspace{2pt}
+{\CJKfamily{zhhei}\normalsize\bfseries Prompt 设计心得}\par
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.26\linewidth}>{\raggedright\arraybackslash}p{0.70\linewidth}}\hline
+\bfseries 问题 & \bfseries 我的回答\tabularnewline\hline
+写 Prompt 过程中，AI 最容易在哪一步跑偏？ & 最容易在"解释结果"时跑偏：例如 T3 交互项 p=0.53 不显著，AI 初稿倾向于写"管理能力有一定强化作用"；R7 短窗系数变小，AI 倾向于直接说"结果不稳健"。都是结论先行、对数字过度解读。\tabularnewline\hline
+你是怎么用"四要素"（目标/边界/验证/汇报）把它拉回来的？举例 & 每张 Prompt 都固定"角色/任务/输入/输出与约束"四段。T3 在输出约束里写明"p$\geq$0.10 只能写证据不足"，R7 写明"短窗必须结合事件研究动态路径解释"，把解释规则在跑之前就冻结，AI 没有自由发挥空间。\tabularnewline\hline
+11 张 Prompt 之间，你是怎么保持结构一致、又能针对不同检验做差异化的？ & 骨架统一（四段式 + 必须输出 specification/validation/result/researcher observation 四要素），血肉差异化：R 系列侧重"与基准同设定、只改一个维度"，T 系列侧重"政策前变量、正式交互项、主题红线（如 T3 禁 Matlab）"。\tabularnewline\hline
+\end{longtable}
+\vspace{2pt}{\color{gray}\hrulefill}\vspace{2pt}
+\vspace{4pt}{\CJKfamily{zhhei}\large\bfseries 三、我设计的 Skill}\par
+{\CJKfamily{zhhei}\normalsize\bfseries 3.1 Skill 六模块摘要}\par
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.26\linewidth}>{\raggedright\arraybackslash}p{0.70\linewidth}}\hline
+\bfseries 模块 & \bfseries 我的设计要点\tabularnewline\hline
+触发条件 & 执行/复核面板 DID 稳健性检验、为新主题设计 robustness 方案、审查推断误导时调用；只改格式或与 DID 无关时不触发；用户只点单项就只做单项\tabularnewline\hline
+背景知识 & 开工前从 README、基准脚本、研究说明中逐项确认变量角色并留证；处理变量必须同时满足"文字依据 + 面板内时间切换结构"，时不变二元变量（如 soe）排除，多候选时停止报告歧义\tabularnewline\hline
+工作步骤 & A 冻结研究设计（design map、规则/种子/阈值先固定）→ B 执行检验菜单（平行趋势、安慰剂、替代结果、控制集、聚类、异常值、样本、主题扩展）→ C 四段式落盘（规格/验证/结果/研究者观察）\tabularnewline\hline
+检查清单 & 16 项勾选项：正式联合检验、安慰剂失败计数、同样本核对、吸收变量记录、少簇警示、正式交互项检验、禁止关秩检查、禁止按显著性挑设定等\tabularnewline\hline
+边界条件 & 不硬编码任何字段名/年份/路径；不改原始数据与基准结果；不猜字段；不用处理后信息；不以显著性为目标选设定；稳健性通过$\neq$因果成立\tabularnewline\hline
+验证方式 & 可复现→结构→设计→对比→统计→解释→人工复核，七步顺序验证；AI 输出被接受/修改/拒绝都写入审计日志\tabularnewline\hline
+\end{longtable}
+{\CJKfamily{zhhei}\normalsize\bfseries 3.2 Skill vs 裸 Prompt 对比}\par
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{\linewidth}>{\raggedright\arraybackslash}p{\linewidth}}\hline
+\bfseries 维度 & \bfseries 裸 Prompt（Part A） & \bfseries 加了 Skill（Part B）\tabularnewline\hline
+用哪项检验对比的？ & — & R2 安慰剂检验（同一任务各跑一次，500 次、同种子）\tabularnewline\hline
+裸 Prompt 版本输出有什么问题？ & 数值正确，但 validation 只有一句"变量从公式解析"，没有记录"为什么 digital 是处理变量、soe 不是"的识别证据，换个含多个 0/1 变量的数据集就可能误判 & —\tabularnewline\hline
+Skill 版本有什么改善？ & — & 强制先读 README/研究文档做处理变量双重验证，排除时不变二元变量 soe，识别过程写入 validation；并独立重读裸 Prompt 版基准系数做交叉核对（true\_beta\_match=True）\tabularnewline\hline
+差异的本质是什么？ & — & 不是提示词更长，而是把"字段核实、同样本、吸收变量、失败记录"从每次靠人提醒，变成启动顺序、冻结规则和输出契约，即"制度内置"替代"临时提醒"\tabularnewline\hline
+\end{longtable}
+{\CJKfamily{zhhei}\normalsize\bfseries 3.3 一般适用性自检}\par
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.26\linewidth}>{\raggedright\arraybackslash}p{0.70\linewidth}}\hline
+\bfseries 问题 & \bfseries 我的回答\tabularnewline\hline
+换一个研究主题（如"最低工资对就业"），我的 Skill 需要改哪些地方？ & outcome/treatment/id/time 的字段与单位、处理时点与动态结构、控制变量及政策前窗口、主题机制与异质性维度、聚类层级与样本规则、判定阈值——全部从新数据重新识别并留证\tabularnewline\hline
+不需要改哪些地方？ & 启动顺序、design map 与规则冻结、八类检验菜单、四段式输出契约、政策前变量/同样本/少簇/正式交互检验/失败显式记录等规则、迁移时禁止复制旧字段名的纪律\tabularnewline\hline
+这说明它更接近"可迁移的制度"，还是"本项目的定制脚本"？ & 更接近可迁移的制度：全文没有 digital、2020、firm\_id 等硬编码，迁移章节明确列出"不变/重做"两张清单\tabularnewline\hline
+\end{longtable}
+\vspace{2pt}{\color{gray}\hrulefill}\vspace{2pt}
+\vspace{4pt}{\CJKfamily{zhhei}\large\bfseries 四、我设计的 Agent}\par
+{\CJKfamily{zhhei}\normalsize\bfseries 4.1 Agent 结构摘要}\par
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.26\linewidth}>{\raggedright\arraybackslash}p{0.70\linewidth}}\hline
+\bfseries 要素 & \bfseries 我的设计\tabularnewline\hline
+Agent 名称 & eval-did-robustness（DID 稳健性评估 Agent）\tabularnewline\hline
+目标（一句话） & 像审稿人一样独立审查一个 DID 稳健性检验包是否完整、可复现、统计上诚实、结论是否越界\tabularnewline\hline
+输入 & README、estimand、基准脚本与结果、11 项 Prompt 与结果 CSV/图、Skill、汇总表、论文，全部只读\tabularnewline\hline
+工作步骤 & S1 设计与 estimand 核对 → S2 四要素规格完整性逐项审查 → S3 结果一致性交叉核对（抽样重算）→ S4 推断风险排查 → S5 结论边界与表述审查 → S6 七维度评分与可追溯报告\tabularnewline\hline
+输出模板 & 总体结论（通过/有条件通过/不通过）+ D1–D7 评分表 + 问题清单（阻断/重要/建议三级，每条附文件路径、证据、修复建议）+ 逐项核对表 + 修复优先级\tabularnewline\hline
+边界 & 只读不改：不修改 data/output/paper，不重跑覆盖结果，不 git push；数字必须打开结果文件核对，禁止凭记忆打分；发现合成数据被写成真实因果证据直接列为最高级问题\tabularnewline\hline
+验证方式 & 抽样重算关键数字（基准、R1 联合检验、R2 分布、T 系列）；跨文件对同一数字；两轮评估必须逐条对照上一版问题状态\tabularnewline\hline
+\end{longtable}
+{\CJKfamily{zhhei}\normalsize\bfseries 4.2 Agent 设计心得}\par
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.26\linewidth}>{\raggedright\arraybackslash}p{0.70\linewidth}}\hline
+\bfseries 问题 & \bfseries 我的回答\tabularnewline\hline
+Agent 最容易在哪个环节出问题？ & 一是"堆数字不判断"（把结果抄一遍却看不出短窗与动态效应的矛盾）；二是写死项目字段导致换数据失效；三是越界直接改文件。v1 版就犯了第二个问题。\tabularnewline\hline
+你在设计里用了什么机制来防止它出问题？ & 权限上只读（settings.json 同时禁止 AI 写 paper/data 和 push）；流程上强制 S3 抽样重算、每条扣分附证据；结构上删除全部项目硬编码，用"识别规则"替代"字段名"；复评时强制对照上一版逐条销项\tabularnewline\hline
+Agent 输出的评估报告，你觉得最有价值的是哪个部分？为什么？ & S3 一致性交叉核对：它发现基准脚本用 smf.ols 展开虚拟变量、与其余 11 个 PanelOLS 脚本估计器不统一——这种"单看每个文件都对、放在一起才暴露"的问题，人逐文件看很容易漏，Agent 跨文件对账正好补上。\tabularnewline\hline
+\end{longtable}
+\vspace{2pt}{\color{gray}\hrulefill}\vspace{2pt}
+\vspace{4pt}{\CJKfamily{zhhei}\large\bfseries 五、迭代反思（$\geq$2 轮）}\par
+{\CJKfamily{zhhei}\normalsize\bfseries 第一轮}\par
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.26\linewidth}>{\raggedright\arraybackslash}p{0.70\linewidth}}\hline
+\bfseries 维度 & \bfseries 内容\tabularnewline\hline
+\textbf{我观察到 AI 的什么问题？} & Skill 初版驱动 R2 时数值正确，但"设计自证"缺失：数据里 digital 和 soe 都是 0/1 变量，validation 却没说明凭什么 digital 是处理变量、soe 不是，违背了 Skill 自己声称的"不凭变量名猜测"。\tabularnewline\hline
+\textbf{我做了什么修订？} & 给 Skill 模块二加"处理变量双重验证（文字依据+时间切换结构）"规则；给 r2\_skill 脚本加 README/研究文档读取、二元候选甄别、时不变变量排除，识别过程写入 validation；v1 文件保留作对照。\tabularnewline\hline
+\end{longtable}
+\textbf{修订前输出片段}：\par
+\begingroup\setlength{\parskip}{0pt}\codecell\fboxsep=4pt\colorbox{codebg}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+Variables~parsed~from~baseline~formula;~complete-case~sample~fixed;\newline
+placebo~firms~sampled~without~replacement;~two-way~FE~and~firm~clustering~re\newline
+tained.\newline
+\end{minipage}}\endgroup
+\textbf{修订后输出片段}：\par
+\begingroup\setlength{\parskip}{0pt}\codecell\fboxsep=4pt\colorbox{codebg}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+README~reviewed~(README.md);~baseline~formula~identifies~digital~as~a~regres\newline
+sor;\newline
+research/evaluation~documents~define~digital~as~the~treatment~state;~digital\newline
+~is\newline
+binary~but~has~within-firm\_id~variation,~all~treated~units~switch~from~0~to~\newline
+1~at\newline
+2020~...~Time-invariant~binary~covariates~were~excluded.\newline
+\end{minipage}}\endgroup
+{\CJKfamily{zhhei}\normalsize\bfseries 第二轮}\par
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.26\linewidth}>{\raggedright\arraybackslash}p{0.70\linewidth}}\hline
+\bfseries 维度 & \bfseries 内容\tabularnewline\hline
+\textbf{我观察到 AI 的什么问题？} & Agent v1 是照着本项目字段写的专用检查单，换主题就要重写；同时它查出基准脚本 smf.ols 展开虚拟变量产生奇异矩阵警告、与其余 11 个 PanelOLS 脚本估计器不统一的问题。\tabularnewline\hline
+\textbf{我做了什么修订？} & 脚本侧重写 analyze\_did.py 为 PanelOLS(drop\_absorbed) 并显式声明 BASELINE\_FORMULA，全流程重跑；Agent 侧重写为 S1–S6 通用流程、删除全部硬编码、增加只读边界与证据要求；复评从 82 分（有条件通过）到 94 分（通过）。\tabularnewline\hline
+\end{longtable}
+\textbf{修订前输出片段}：\par
+\begingroup\setlength{\parskip}{0pt}\codecell\fboxsep=4pt\colorbox{codebg}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+【重要】基准估计器实现隐患：smf.ols~显式展开虚拟变量，存在~SingularMatrix\newline
+警告，且与其余~11~个检验的估计器不统一，建议统一为~PanelOLS。\newline
+\end{minipage}}\endgroup
+\textbf{修订后输出片段}：\par
+\begingroup\setlength{\parskip}{0pt}\codecell\fboxsep=4pt\colorbox{codebg}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+python\_did\_results.csv：$\beta$=0.1209195，企业聚类~SE=0.0047175，t=25.63，\newline
+无奇异矩阵警告；与~Stata（$\beta$=0.1209195，SE=0.0047234）及~11~项检验\newline
+使用同一估计器；R5~四个模型点估计完全一致。\newline
+\end{minipage}}\endgroup
+{\CJKfamily{zhhei}\normalsize\bfseries 迭代总结}\par
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.26\linewidth}>{\raggedright\arraybackslash}p{0.70\linewidth}}\hline
+\bfseries 问题 & \bfseries 我的回答\tabularnewline\hline
+经过两轮迭代，我最大的认知变化是什么？ & 以前以为"AI 输出对了就行"，现在认识到\textbf{对的结果也要能自证}：处理变量为什么是它、同样本是否一致、估计器是否统一，这些过程证据和结果同样重要；而且制度（Skill/Agent）必须比单次任务更通用，否则只是把一次性提示词换了个地方存。\tabularnewline\hline
+如果给下一届同学一个"用 AI 做研究"的建议，你会说什么？ & 先把 estimand 和判定规则写死再让 AI 跑；每一份 AI 产出都要求"规格-验证-结果-观察"四段；v1 一定留档，迭代才有证据；AI 越说"结果稳健/机制成立"，你越要去结果文件里核对数字和边界。\tabularnewline\hline
+\end{longtable}
+\vspace{2pt}{\color{gray}\hrulefill}\vspace{2pt}
+\vspace{4pt}{\CJKfamily{zhhei}\large\bfseries 六、Git 与协作习惯}\par
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.26\linewidth}>{\raggedright\arraybackslash}p{0.70\linewidth}}\hline
+\bfseries 问题 & \bfseries 我的回答\tabularnewline\hline
+你建了几个分支？每个分支对应什么任务？ & 5 个任务分支：task-a-robustness（Part A 11 项检验）、task-b-skill（Skill 与裸 Prompt 对照）、task-c-agent（评估 Agent 与两轮报告）、task-d-paper（论文修订与编译）、task-e-iterate（两轮迭代反思与 README），全部 --no-ff 合并回 main，拓扑清晰可见\tabularnewline\hline
+有没有在合并前 \texttt{git diff} 审查 AI 的改动？发现过什么问题？ & 有。diff 时发现：① AI 初稿把短窗系数下降写成"结果不稳健"，已要求结合事件研究改回动态效应解释；② 残留的 Matlab 脚本和 main\_zh/main\_en 旧版本，已在合并前清出；③ .venv 被规则忽略、未进版本库\tabularnewline\hline
+你的 commit message 遵循了什么规范？举一条你最满意的 commit & 约定式提交：type(scope): subject，type 用 feat/docs/refactor/build/chore。最满意的一条：\texttt{feat(skill): compare bare-prompt and skill-driven R2 placebo with design evidence}——一眼能看出动作、对象和关键差异点\tabularnewline\hline
+用 Git 管理 AI 输出，你觉得最大的好处是什么？ & 每次 AI 改动都有可回退的检查点，分支把"任务阶段"固化成拓扑，合并前 diff 是强制人工复核的一道闸；v1/v2 文件和提交历史一起构成了"我真的迭代过"的证据链\tabularnewline\hline
+\end{longtable}
+\vspace{2pt}{\color{gray}\hrulefill}\vspace{2pt}
+\vspace{4pt}{\CJKfamily{zhhei}\large\bfseries 附录：提交物自查清单}\par
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.06\linewidth}>{\raggedright\arraybackslash}p{0.40\linewidth}>{\raggedright\arraybackslash}p{0.30\linewidth}>{\raggedright\arraybackslash}p{0.10\linewidth}}\hline
+\bfseries \# & \bfseries 提交物 & \bfseries 位置 & \bfseries ✓\tabularnewline\hline
+1 & 带完整 Git 历史的研究仓库 & 根目录（含 \texttt{.git}） & ☑\tabularnewline\hline
+2 & 识别目标 & \texttt{output/estimand.md} & ☑\tabularnewline\hline
+3 & 全部稳健性检验 Prompt & \texttt{prompts/robustness/R1.md} … \texttt{T4.md} & ☑\tabularnewline\hline
+4 & 稳健性检验汇总表 & \texttt{output/robustness\_summary.md} & ☑\tabularnewline\hline
+5 & 稳健性检验结果文件 & \texttt{output/}（csv/png） & ☑\tabularnewline\hline
+6 & Skill & \texttt{.claude/skills/robustness-check/SKILL.md} & ☑\tabularnewline\hline
+7 & Skill vs 裸 Prompt 对比 & \texttt{audit-log.md} & ☑\tabularnewline\hline
+8 & 综合评估 Agent & \texttt{.claude/agents/eval-did-robustness.md} & ☑\tabularnewline\hline
+9 & 综合评估报告 & \texttt{output/eval\_robustness\_report.md} & ☑\tabularnewline\hline
+10 & 完善的论文 + 编译 PDF & \texttt{paper/main.tex} + \texttt{main.pdf}（6 页） & ☑\tabularnewline\hline
+11 & AI 使用记录 & \texttt{audit-log.md} & ☑\tabularnewline\hline
+12 & 迭代反思 & \texttt{output/iteration\_reflection.md} & ☑\tabularnewline\hline
+13 & Git 历史展示 & \texttt{output/git-history.txt} + 封面图谱 & ☑\tabularnewline\hline
+14 & \textbf{本纸质材料} & 打印提交 & ☑\tabularnewline\hline
+\end{longtable}
+\vspace{2pt}{\color{gray}\hrulefill}\vspace{2pt}
+\setlength{\leftskip}{12pt}\fcolorbox{gray}{gray!8}{%
+\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\small \textbf{说明}：本材料关注的是使用 AI 的过程与思考（Prompt 设计、Skill 制度化、Agent 编排、迭代改进、Git 协作），而非研究结论的正确性。全部数据为课程合成数据，研究结果详情参见 GitHub 仓库。}}\setlength{\leftskip}{0pt}\par
+\end{document}

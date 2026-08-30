@@ -1,7 +1,6 @@
 {
   "files.associations": {
     "*.do": "stata",
-    "*.m": "matlab",
     "*.qmd": "quarto"
   },
   "python.terminal.activateEnvironment": true,
