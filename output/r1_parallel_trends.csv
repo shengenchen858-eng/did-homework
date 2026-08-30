@@ -1,0 +1,25 @@
+item,value
+estimator,"PanelOLS(entity_effects=True, time_effects=True, drop_absorbed=True)"
+baseline_period,relative_year == -1
+pre_treatment_terms,"event_m4,event_m3,event_m2"
+coef_event_m4_estimate,0.0033687074217628433
+coef_event_m4_std_error,0.00987297478505191
+coef_event_m3_estimate,0.004101525761641643
+coef_event_m3_std_error,0.009463738981602823
+coef_event_m2_estimate,0.010844960318293368
+coef_event_m2_std_error,0.00930425638520452
+joint_wald_chi2,1.4814753216976126
+joint_p_value_chi2,0.6865523686938495
+joint_df_num,3
+joint_f_statistic,0.49382510723253753
+joint_p_value_f,0.6867821321918035
+joint_df_denom_cluster_minus1,359
+n_obs,3240
+n_clusters,360
+absorbed_by_firm,"export_share,soe"
+diff_estimate_event_m4,1.0721762843442922e-08
+diff_std_error_event_m4,-1.2215314948089626e-05
+diff_estimate_event_m3,1.0461641643255692e-08
+diff_std_error_event_m3,-1.1709218397177451e-05
+diff_estimate_event_m2,8.31829336835066e-09
+diff_std_error_event_m2,-1.1511914795481193e-05

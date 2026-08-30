@@ -1,0 +1,3 @@
+model,coefficient,clustered_se,t,p,observations,absorbed_by_firm
+M0_binary_digital,0.12091953763494422,0.004717523139071207,25.63199672164216,0.0,3240,"export_share,soe"
+M1_continuous_intensity,0.10780586950140404,0.004836715087528268,22.289067590395664,0.0,3240,"export_share,soe"

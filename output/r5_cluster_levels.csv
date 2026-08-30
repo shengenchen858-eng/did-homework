@@ -1,0 +1,5 @@
+model,estimate,std_error,t_value,p_value,n_obs,cluster_level,n_clusters,small_cluster_warning,year_small_cluster_warning,absorbed_by_firm,n_clusters_year
+M1_firm_cluster,0.12091953763494422,0.004717523139071207,25.63199672164216,0.0,3240,firm,360,False,False,"export_share,soe",
+M2_industry_cluster,0.12091953763494422,0.0016467020272370187,73.43134072521525,0.0,3240,industry,4,True,False,"export_share,soe",
+M3_province_cluster,0.12091953763494422,0.0026528167638476857,45.58156420104971,0.0,3240,province,3,True,False,"export_share,soe",
+M4_firm_year_two_way,0.12091953763494422,0.02479919103793374,4.875946858507655,1.141849125918526e-06,3240,firm+year,360,False,True,"export_share,soe",9.0

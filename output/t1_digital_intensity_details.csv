@@ -1,0 +1,27 @@
+item,value
+formula,digital_intensity = treated * I(year >= 2020) * intensity_score
+mc_pre_period,2016-2019 only
+mc_pre_complete_for_all_estimation_firms,True
+treated_firms,151
+control_firms,209
+treated_mc_pre_mean_mean,0.5703224510226692
+treated_mc_pre_mean_std,0.8359920468956427
+treated_mc_pre_mean_min,-2.45140927594481
+treated_mc_pre_mean_median,0.6242483831223093
+treated_mc_pre_mean_max,2.441555112668879
+mc_min,-2.45140927594481
+mc_max,2.441555112668879
+intensity_raw_mean,0.6175666706259473
+intensity_raw_min,0.0
+intensity_raw_max,1.0
+treated_intensity_score_min,0.0
+treated_intensity_score_mean,1.0
+treated_intensity_score_max,1.6192583692808902
+treated_intensity_score_nonnegative,True
+pre_2020_digital_intensity_all_zero,True
+control_digital_intensity_all_zero,True
+treated_post_intensity_has_continuous_variation,True
+m0_m1_same_estimation_sample,True
+m1_unit,coefficient is the log_tfp change associated with a one-unit increase in intensity_score after 2020 among treated firms
+estimator,"PanelOLS(entity_effects=True, time_effects=True, drop_absorbed=True)"
+clustered_se,firm_id

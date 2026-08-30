@@ -1,0 +1,36 @@
+item,value
+estimator,"PanelOLS(entity_effects=True, time_effects=True, drop_absorbed=True)"
+clustered_se,firm_id
+dependent_variable,log_tfp
+core_variable,digital
+controls,"capital_intensity,export_share,soe"
+baseline_observations,3240
+baseline_firms,360
+industry_groups,electronics vs textile
+ownership_groups,soe=1 vs soe=0
+size_group_source_period,2016-2019 only
+size_group_measure,firm-level mean firm_size
+size_group_cutoff,25.52268367101739
+size_group_definition,large if above median; small if at or below median
+size_group_identity_fixed_by_firm,True
+size_group_firms_large,180
+size_group_firms_small,180
+groups_successfully_estimated,True
+industry_electronics_dropped_constant_controls,
+industry_textile_dropped_constant_controls,
+ownership_soe_dropped_constant_controls,soe
+ownership_non_soe_dropped_constant_controls,soe
+size_large_dropped_constant_controls,
+size_small_dropped_constant_controls,
+industry_digital_x_electronics_coefficient,-0.0034685677599391165
+industry_digital_x_electronics_clustered_se,0.009475209774160737
+industry_digital_x_electronics_p_value,0.7143693963715123
+industry_digital_x_electronics_dropped_constant_controls,
+ownership_digital_x_soe_coefficient,-0.002246304665177409
+ownership_digital_x_soe_clustered_se,0.008361381302936994
+ownership_digital_x_soe_p_value,0.7882165455691446
+ownership_digital_x_soe_dropped_constant_controls,
+size_digital_x_large_coefficient,-0.0038560964349166078
+size_digital_x_large_clustered_se,0.00714985102190104
+size_digital_x_large_p_value,0.5897041791087356
+size_digital_x_large_dropped_constant_controls,
